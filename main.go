@@ -1,6 +1,10 @@
 package main
 
-import "fmt"
+import (
+	"flag"
+	"fmt"
+	"os"
+)
 
 type Book struct {
 	Id       string `json:"id"`
@@ -11,12 +15,18 @@ type Book struct {
 }
 
 func main() {
+
+	getCmd := flag.NewFlagSet("get", flag.ExitOnError)
+	getAll := getCmd.Bool("all", false, "List all books")
+	flag.Parse()
 	// genBook := Book{"12", "firstbook1", "author1", "2201", ""}
 	// createBook(genBook)
-	books := getBooks()
-	for i := range books {
-		fmt.Println(books[0].Title)
-		i++
+	switch os.Args[1] {
+	case "get":
+		fmt.Println(os.Args[1])
+		getBooks(getCmd, getAll)
+	default:
+		fmt.Println("Please provide get, update, update, delete commands")
+		os.Exit(1)
 	}
-	fmt.Println(books)
 }
